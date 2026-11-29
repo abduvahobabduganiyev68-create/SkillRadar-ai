@@ -8,6 +8,7 @@ import {
   Trophy, UserRound, X, Zap
 } from 'lucide-react'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Radar, RadarChart, PolarAngleAxis, PolarGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import Stopwatch from './Stopwatch'
 
 type Theme = 'light' | 'dark'
 type AppState = {
@@ -338,7 +339,8 @@ export default function App() {
   const [state,setState]=useStoredState()
   const shell=(child:ReactNode)=><AppLayout state={state} theme={theme} setTheme={setTheme}>{child}</AppLayout>
   return <Routes>
-    <Route path="/" element={<Landing theme={theme} setTheme={setTheme}/>}/>
+    <Route path="/" element={<Stopwatch/>}/>
+    <Route path="/home" element={<Landing theme={theme} setTheme={setTheme}/>}/>
     <Route path="/login" element={<Auth mode="login"/>}/>
     <Route path="/register" element={<Auth mode="register"/>}/>
     <Route path="/forgot-password" element={<Auth mode="forgot"/>}/>

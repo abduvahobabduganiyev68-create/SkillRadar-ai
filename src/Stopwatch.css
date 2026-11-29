@@ -1,0 +1,116 @@
+.stopwatch-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #ffffff;
+  color: #000000;
+}
+
+.stopwatch-card {
+  width: min(100%, 460px);
+  padding: 40px;
+  border: 1px solid #111111;
+  background: #ffffff;
+  text-align: center;
+}
+
+.stopwatch-label {
+  margin: 0 0 20px;
+  color: #555555;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.stopwatch-time {
+  display: block;
+  color: #000000;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: clamp(56px, 14vw, 88px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.stopwatch-status {
+  min-height: 18px;
+  margin: 18px 0 30px;
+  color: #555555;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.stopwatch-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.stopwatch-actions button {
+  min-width: 0;
+  min-height: 48px;
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #000000;
+  border-radius: 0;
+  background: #000000;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.stopwatch-actions button:hover:not(:disabled) {
+  background: #ffffff;
+  color: #000000;
+}
+
+.stopwatch-actions button:active:not(:disabled) {
+  background: #cccccc;
+}
+
+.stopwatch-actions button:focus-visible {
+  outline: 2px solid #333333;
+  outline-offset: 3px;
+}
+
+.stopwatch-actions button:disabled {
+  border-color: #cccccc;
+  background: #eaeaea;
+  color: #777777;
+  cursor: not-allowed;
+}
+
+.stopwatch-actions .stopwatch-reset {
+  background: #ffffff;
+  color: #000000;
+}
+
+.stopwatch-actions .stopwatch-reset:hover:not(:disabled) {
+  background: #000000;
+  color: #ffffff;
+}
+
+.stopwatch-actions .stopwatch-reset:disabled {
+  border-color: #cccccc;
+  background: #ffffff;
+  color: #999999;
+}
+
+@media (max-width: 480px) {
+  .stopwatch-card {
+    padding: 32px 20px;
+  }
+
+  .stopwatch-actions {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stopwatch-actions button {
+    transition: none;
+  }
+}
